@@ -1,0 +1,286 @@
+/* ═══════════════════════════════════════════════════════════════════
+   tokens.css — The Kinetic Architect Design System
+   Source of truth: .claude/docs/DESIGN.md
+   Project: HNM Supply Chain Digital Foundation Phase 1
+   ═══════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap&subset=vietnamese');
+
+:root {
+  /* ─── FONTS ─────────────────────────────────────────────────────── */
+  --font-display: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* ─── PRIMARY PALETTE (Kinetic Architect) ───────────────────────── */
+  --primary:               #004AC6;
+  --primary-hover:         #003BA3;
+  --primary-container:     #D0E1FB;
+  --primary-fixed:         #E3EDFC;
+  --on-primary:            #FFFFFF;
+  --on-primary-container:  #001B4D;
+
+  --secondary:             #64748B;   /* slate-500 */
+  --secondary-container:   #D0E1FB;
+  --on-secondary-container: #001B4D;
+
+  /* ─── SURFACE HIERARCHY (Section 3.2) ───────────────────────────── */
+  --surface:                    #F7F9FB;   /* Base Layer - app canvas */
+  --surface-container-low:       #F2F4F6;   /* Interactive Layer - sidebars, sections */
+  --surface-container-lowest:    #FFFFFF;   /* Focus Layer - cards, tables */
+  --surface-container:           #ECEEF1;   /* mid layer */
+  --surface-container-high:      #E6E8EB;   /* hover states */
+  --surface-container-highest:   #E0E3E7;   /* inputs background */
+  --surface-bright:              #FFFFFF;   /* Elevated Layer - modals, popovers */
+
+  /* ─── TEXT (no pure black) ──────────────────────────────────────── */
+  --on-surface:            #191C1E;   /* primary text - "ink on paper" */
+  --on-surface-variant:    #44474A;   /* secondary text, table headers */
+  --on-surface-muted:      #64748B;   /* captions, disabled */
+  --on-surface-subtle:     #94A3B8;   /* placeholder, very subtle */
+
+  /* ─── SEMANTIC STATES ───────────────────────────────────────────── */
+  --error:                 #BA1A1A;
+  --error-container:       #FFDAD6;
+  --on-error:              #FFFFFF;
+  --on-error-container:    #410002;
+
+  --warning:               #B4541A;
+  --warning-container:     #FFDBCC;
+  --on-warning-container:  #4A1700;
+
+  --info:                  #0A6DC2;
+  --info-container:        #CFE4FF;
+  --on-info-container:     #001E36;
+
+  --success:               #008545;
+  --success-container:     #7FFC97;   /* tertiary_fixed per Section 7.3 */
+  --on-success-container:  #002109;
+
+  /* ─── BORDERS (Ghost Border - 15% opacity fallback only) ────────── */
+  --outline-variant:       rgba(100, 116, 139, 0.15);   /* slate-500 @ 15% */
+  --outline-variant-solid: #E2E8F0;                     /* slate-200 for when needed */
+
+  /* ─── SHADOWS (Cloud Shadow - tinted, never black) ──────────────── */
+  --shadow-cloud:          0 12px 32px rgba(25, 28, 30, 0.06);
+  --shadow-cloud-sm:       0 4px 12px rgba(25, 28, 30, 0.04);
+  --shadow-cloud-lg:       0 24px 48px rgba(25, 28, 30, 0.08);
+
+  /* ─── SPACING SCALE ─────────────────────────────────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+
+  /* ─── BORDER RADIUS ─────────────────────────────────────────────── */
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius:      8px;    /* default - buttons, cards */
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+
+  /* ─── TYPOGRAPHY SCALE (Editorial Engine) ───────────────────────── */
+  --text-display-lg-size: 3.5rem;     /* 56px */
+  --text-display-md-size: 2.75rem;    /* 44px - hero metrics */
+  --text-display-sm-size: 2.25rem;    /* 36px */
+
+  --text-headline-lg-size: 2rem;      /* 32px */
+  --text-headline-md-size: 1.75rem;   /* 28px - page title */
+  --text-headline-sm-size: 1.5rem;    /* 24px - section title */
+
+  --text-title-lg-size: 1.375rem;     /* 22px */
+  --text-title-md-size: 1.125rem;     /* 18px */
+  --text-title-sm-size: 1rem;         /* 16px Medium - table header, form label */
+
+  --text-body-lg-size: 1rem;          /* 16px */
+  --text-body-md-size: 0.875rem;      /* 14px */
+  --text-body-sm-size: 0.8125rem;     /* 13px */
+
+  --text-label-lg-size: 0.875rem;     /* 14px Medium */
+  --text-label-md-size: 0.75rem;      /* 12px Medium */
+  --text-label-sm-size: 0.6875rem;    /* 11px Bold uppercase - status metadata */
+
+  /* Line heights - minimum 1.6 for Vietnamese diacritics */
+  --leading-tight: 1.25;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+
+  /* ─── GLASSMORPHISM (Sidebar) ───────────────────────────────────── */
+  --glass-bg:      rgba(242, 244, 246, 0.7);   /* surface_container_low @ 70% */
+  --glass-blur:    24px;
+
+  /* ─── APP BACKGROUND PATTERN ────────────────────────────────────── */
+  --app-gradient:
+    radial-gradient(ellipse at top left, rgba(0, 74, 198, 0.04), transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(100, 116, 139, 0.03), transparent 50%),
+    var(--surface);
+
+  /* ─── HNM STATUS BADGES (Glow Status pattern - Section 7.3) ─────── */
+  /* Format: bg + text + dot color, 4px dot + label */
+
+  --status-active-bg:    #7FFC97;
+  --status-active-text:  #002109;
+  --status-active-dot:   #008545;
+  /* Label: "Hoạt động" */
+
+  --status-inactive-bg:   #E2E8F0;
+  --status-inactive-text: #475569;
+  --status-inactive-dot:  #94A3B8;
+  /* Label: "Ngừng HĐ" */
+
+  --status-draft-bg:    #FFE8C2;
+  --status-draft-text:  #4A2F00;
+  --status-draft-dot:   #B4541A;
+  /* Label: "Nháp" */
+
+  --status-deprecated-bg:    #FFDAD6;
+  --status-deprecated-text:  #410002;
+  --status-deprecated-dot:   #BA1A1A;
+  /* Label: "Ngừng dùng" */
+
+  --status-closed-bg:    #D6E4F5;
+  --status-closed-text:  #1E293B;
+  --status-closed-dot:   #475569;
+  /* Label: "Đã đóng" */
+
+  --status-completed-bg:    #CFE4FF;
+  --status-completed-text:  #001E36;
+  --status-completed-dot:   #0A6DC2;
+  /* Label: "Hoàn thành" */
+
+  --status-cancelled-bg:    #E2E8F0;
+  --status-cancelled-text:  #64748B;
+  --status-cancelled-dot:   #94A3B8;
+  /* Label: "Đã huỷ" */
+
+  --status-discontinued-bg:    #FFDAD6;
+  --status-discontinued-text:  #410002;
+  --status-discontinued-dot:   #BA1A1A;
+  /* Label: "Ngừng SX" */
+
+  /* ─── HNM CATEGORY BADGES (NVL categorization) ─────────────────── */
+  /* Inline pill style, secondary to Glow Status */
+
+  --cat-nl-chinh-bg:    #D0E1FB;
+  --cat-nl-chinh-text:  #001B4D;
+  /* Label: "NL chính" */
+
+  --cat-phu-gia-bg:    #E8DBF2;
+  --cat-phu-gia-text:  #2D0F54;
+  /* Label: "Phụ gia" */
+
+  --cat-bao-bi-bg:    #FFDBCC;
+  --cat-bao-bi-text:  #4A1700;
+  /* Label: "Bao bì" */
+
+  /* ─── STOCK STATE (business-specific) ──────────────────────────── */
+  --stock-danger:  var(--error);         /* tồn < safety */
+  --stock-ok:      var(--success);       /* tồn >= safety */
+  --stock-stale:   var(--warning);       /* updated > 24h */
+
+  /* ─── SIDEBAR (Section 6) ──────────────────────────────────────── */
+  --sidebar-width:         240px;
+  --sidebar-bg:            var(--glass-bg);
+  --sidebar-blur:          var(--glass-blur);
+  --sidebar-item-height:   44px;
+  --sidebar-subitem-height: 36px;
+  --sidebar-subitem-indent: 36px;
+  --sidebar-padding-x:     12px;
+  --sidebar-padding-y:     16px;
+  --sidebar-group-gap:     8px;
+
+  /* Sidebar menu colors */
+  --sidebar-text-inactive:        #0F172A;   /* slate-900 for top-level */
+  --sidebar-subitem-inactive:     #64748B;   /* slate-500 */
+  --sidebar-active-bg:            #D0E1FB;   /* primary_container */
+  --sidebar-active-text:          var(--primary);   /* #004AC6 per decision */
+  --sidebar-hover-bg:             #F1F5F9;   /* slate-100 */
+
+  /* ─── TOPBAR ───────────────────────────────────────────────────── */
+  --topbar-height: 56px;
+  --topbar-bg:     var(--surface-container-lowest);
+
+  /* ─── CONTENT AREA ─────────────────────────────────────────────── */
+  --content-padding-x: 32px;
+  --content-padding-y: 24px;
+  --section-gap:       24px;
+  --card-padding:      24px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   GLOBAL STYLES
+   ═══════════════════════════════════════════════════════════════════ */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: var(--leading-normal);
+  color: var(--on-surface);
+  background: var(--app-gradient);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Display text uses Be Vietnam Pro */
+h1, h2, h3, h4,
+.font-display,
+[class*="text-display"],
+[class*="text-headline"] {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Label-SM for status metadata (uppercase, bold) */
+.text-label-sm {
+  font-family: var(--font-body);
+  font-size: var(--text-label-sm-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   UTILITY CLASSES
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Glassmorphism sidebar */
+.glass-sidebar {
+  background: var(--sidebar-bg);
+  backdrop-filter: blur(var(--sidebar-blur));
+  -webkit-backdrop-filter: blur(var(--sidebar-blur));
+}
+
+/* Cloud shadow utility */
+.shadow-cloud    { box-shadow: var(--shadow-cloud); }
+.shadow-cloud-sm { box-shadow: var(--shadow-cloud-sm); }
+.shadow-cloud-lg { box-shadow: var(--shadow-cloud-lg); }
+
+/* Ghost border fallback */
+.border-ghost { border: 1px solid var(--outline-variant); }
+
+/* Zebra-less table row hover */
+.table-row-hover:hover { background: var(--surface-container-high); }
+
+/* Underline focus input */
+.input-underline {
+  background: var(--surface-container-highest);
+  border: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  border-bottom: 1px solid var(--outline-variant);
+  padding: 8px 12px;
+  transition: border-bottom-color 150ms ease;
+}
+.input-underline:focus {
+  outline: none;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 7px;
+}
