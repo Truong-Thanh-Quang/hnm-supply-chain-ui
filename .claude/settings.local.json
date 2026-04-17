@@ -3,7 +3,18 @@
     "allow": [
       "Bash(npm install *)",
       "Bash(npx tsc *)",
-      "Bash(npm run *)"
+      "Bash(npm run *)",
+      "Bash(gh pr *)",
+      "Bash(git checkout *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git stash *)",
+      "Bash(gh api *)",
+      "Bash(code-review-graph build *)",
+      "Bash(code-review-graph status *)",
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(npx vite *)"
     ]
   }
 }

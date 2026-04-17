@@ -7,6 +7,8 @@ export interface FilterToolbarProps {
   searchPlaceholder?: string;
   filters?: ReactNode;
   actions?: ReactNode;
+  onClearFilters?: () => void;
+  clearFiltersLabel?: string;
 }
 
 export function FilterToolbar({
@@ -15,6 +17,8 @@ export function FilterToolbar({
   searchPlaceholder = 'Tìm kiếm...',
   filters,
   actions,
+  onClearFilters,
+  clearFiltersLabel = 'Xoá filter',
 }: FilterToolbarProps) {
   return (
     <div
@@ -42,7 +46,29 @@ export function FilterToolbar({
         </div>
       )}
       {filters && <div className="flex items-center gap-2 flex-wrap">{filters}</div>}
-      {actions && <div className="flex items-center gap-2 ml-auto">{actions}</div>}
+      {(actions || onClearFilters) && (
+        <div className="flex items-center gap-2 ml-auto">
+          {actions}
+          {onClearFilters && (
+            <button
+              type="button"
+              onClick={onClearFilters}
+              className="text-sm transition-colors px-2 py-1 rounded"
+              style={{
+                color: 'var(--primary)',
+                fontFamily: 'var(--font-body)',
+                background: 'transparent',
+              }}
+              onMouseEnter={(e) =>
+                (e.currentTarget.style.background = 'var(--surface-container-high)')
+              }
+              onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
+            >
+              {clearFiltersLabel}
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

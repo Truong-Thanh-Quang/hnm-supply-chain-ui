@@ -5,8 +5,11 @@ import { PageHeader } from '@/components/shared/PageHeader';
 import { FilterToolbar } from '@/components/shared/FilterToolbar';
 import { DataTable, type DataTableColumn } from '@/components/shared/DataTable';
 import { GlowStatusBadge } from '@/components/shared/GlowStatusBadge';
+import { CodeBadge } from '@/components/shared/CodeBadge';
+import { CountBadge } from '@/components/shared/CountBadge';
 import { StateDisplay } from '@/components/shared/StateDisplay';
 import { Button } from '@/components/ui/Button';
+import { Select } from '@/components/ui/Select';
 import { MOCK_MONTH_LIST } from '@/mocks/production-plans';
 import { ROUTES } from '@/lib/routes';
 import type { ProductionPlanMonthListItemDto } from '@/types/batch4';
@@ -23,29 +26,6 @@ const STATUS_BADGE: Record<string, 'draft' | 'active' | 'closed'> = {
   Closed: 'closed',
 };
 
-function StyledSelect(props: React.SelectHTMLAttributes<HTMLSelectElement> & { minWidth?: number }) {
-  const { minWidth, ...rest } = props;
-  return (
-    <select
-      {...rest}
-      style={{
-        height: 36,
-        padding: '0 10px',
-        fontSize: 13,
-        borderRadius: '6px 6px 0 0',
-        border: 'none',
-        borderBottom: '1px solid var(--outline-variant)',
-        outline: 'none',
-        background: 'var(--surface-container-highest)',
-        color: 'var(--on-surface)',
-        fontFamily: 'var(--font-body)',
-        minWidth: minWidth ?? 120,
-        ...rest.style,
-      }}
-    />
-  );
-}
-
 export function ProductionPlanMonthListPage() {
   const navigate = useNavigate();
   const [yearFilter, setYearFilter] = useState('2026');
@@ -60,54 +40,45 @@ export function ProductionPlanMonthListPage() {
     {
       key: 'month_plan_code',
       header: 'Mã KH',
-      render: (row: ProductionPlanMonthListItemDto) => (
-        <span style={{ fontFamily: 'monospace', fontSize: 13, color: 'var(--on-surface)' }}>
-          {row.month_plan_code}
-        </span>
-      ),
+      width: 150,
+      render: (row) => <CodeBadge code={row.month_plan_code} />,
     },
     {
       key: 'month',
       header: 'Tháng',
-      render: (row: ProductionPlanMonthListItemDto) => (
-        <span style={{ fontFamily: 'var(--font-body)', fontSize: 13 }}>
-          Tháng {row.month}/{row.year}
-        </span>
-      ),
+      width: 120,
+      render: (row) => `Tháng ${row.month}/${row.year}`,
     },
     {
       key: 'total_sku_count',
       header: 'Số SKU',
-      render: (row: ProductionPlanMonthListItemDto) => (
-        <span style={{ fontFamily: 'var(--font-body)', fontSize: 13 }}>{row.total_sku_count}</span>
-      ),
+      width: 100,
+      align: 'center',
+      render: (row) => <CountBadge count={row.total_sku_count} unit="SKU" />,
     },
     {
       key: 'total_quantity',
       header: 'Sản lượng (tấn)',
-      render: (row: ProductionPlanMonthListItemDto) => (
-        <span style={{ fontFamily: 'var(--font-body)', fontSize: 13, textAlign: 'right', display: 'block' }}>
-          {row.total_quantity.toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
-        </span>
-      ),
+      width: 140,
+      align: 'right',
+      render: (row) =>
+        row.total_quantity.toLocaleString('vi-VN', {
+          minimumFractionDigits: 1,
+          maximumFractionDigits: 1,
+        }),
     },
     {
       key: 'week_count',
       header: 'Số tuần',
-      render: (row: ProductionPlanMonthListItemDto) =>
-        row.week_count === 0 ? (
-          <span style={{ color: 'var(--on-surface-muted)', fontFamily: 'var(--font-body)', fontSize: 13 }}>—</span>
-        ) : (
-          <span style={{ fontFamily: 'var(--font-body)', fontSize: 13 }}>
-            {row.week_count}{' '}
-            <span style={{ color: 'var(--on-surface-muted)', fontSize: 12 }}>tuần</span>
-          </span>
-        ),
+      width: 100,
+      align: 'center',
+      render: (row) => <CountBadge count={row.week_count} unit="tuần" />,
     },
     {
       key: 'status',
       header: 'Trạng thái',
-      render: (row: ProductionPlanMonthListItemDto) => (
+      width: 140,
+      render: (row) => (
         <GlowStatusBadge
           variant={STATUS_BADGE[row.status] ?? 'draft'}
           label={STATUS_LABELS[row.status] ?? row.status}
@@ -115,6 +86,7 @@ export function ProductionPlanMonthListPage() {
       ),
     },
   ];
+
 
   return (
     <div className="flex flex-col gap-6">
@@ -127,6 +99,7 @@ export function ProductionPlanMonthListPage() {
 
       <PageHeader
         title="KH sản xuất tháng"
+        subtitle="Kế hoạch sản xuất theo tháng — nền tảng cho KH Tuần"
         actions={
           <Button variant="primary" onClick={() => navigate(ROUTES.planMonthNew)}>
             + Tạo KH Tháng
@@ -135,24 +108,66 @@ export function ProductionPlanMonthListPage() {
       />
 
       <FilterToolbar
-        search=""
-        onSearchChange={() => {}}
         filters={
-          <div style={{ display: 'flex', gap: 8 }}>
-            <StyledSelect value={yearFilter} onChange={(e) => setYearFilter(e.target.value)} minWidth={120}>
-              <option value="2024">2024</option>
-              <option value="2025">2025</option>
-              <option value="2026">2026</option>
-            </StyledSelect>
-            <StyledSelect value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} minWidth={140}>
-              <option value="">Tất cả trạng thái</option>
-              <option value="Draft">Nháp</option>
-              <option value="Active">Hoạt động</option>
-              <option value="Closed">Đã đóng</option>
-            </StyledSelect>
+          <div className="flex items-center gap-3 flex-wrap">
+            <div className="flex items-center gap-2">
+              <span
+                className="text-xs font-bold uppercase"
+                style={{
+                  color: 'var(--on-surface-muted)',
+                  fontFamily: 'var(--font-body)',
+                  letterSpacing: '0.04em',
+                }}
+              >
+                Năm
+              </span>
+              <Select
+                value={yearFilter}
+                onChange={(e) => setYearFilter(e.target.value)}
+                options={[
+                  { value: '2024', label: '2024' },
+                  { value: '2025', label: '2025' },
+                  { value: '2026', label: '2026' },
+                ]}
+                style={{ minWidth: 100 }}
+              />
+            </div>
+            <div className="flex items-center gap-2">
+              <span
+                className="text-xs font-bold uppercase"
+                style={{
+                  color: 'var(--on-surface-muted)',
+                  fontFamily: 'var(--font-body)',
+                  letterSpacing: '0.04em',
+                }}
+              >
+                Trạng thái
+              </span>
+              <Select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                options={[
+                  { value: '', label: 'Tất cả' },
+                  { value: 'Draft', label: 'Nháp' },
+                  { value: 'Active', label: 'Hoạt động' },
+                  { value: 'Closed', label: 'Đã đóng' },
+                ]}
+                style={{ minWidth: 140 }}
+              />
+            </div>
           </div>
         }
       />
+
+      <div className="flex items-center justify-between gap-3 -mt-1 px-1">
+        <CountBadge count={filtered.length} unit="KH tháng" />
+        <span
+          className="text-xs italic"
+          style={{ color: 'var(--on-surface-muted)', fontFamily: 'var(--font-body)' }}
+        >
+          KH Tháng Active mới được phép tạo KH Tuần phụ thuộc.
+        </span>
+      </div>
 
       <DataTable
         columns={columns}

@@ -203,7 +203,7 @@
 
   /* ─── TOPBAR ───────────────────────────────────────────────────── */
   --topbar-height: 56px;
-  --topbar-bg:     var(--surface-container-lowest);
+  --topbar-bg:     transparent;   /* lấy nền từ app-gradient của <body> */
 
   /* ─── CONTENT AREA ─────────────────────────────────────────────── */
   --content-padding-x: 32px;

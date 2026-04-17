@@ -5,6 +5,8 @@ import { PageHeader } from '@/components/shared/PageHeader';
 import { FilterToolbar } from '@/components/shared/FilterToolbar';
 import { DataTable, type DataTableColumn } from '@/components/shared/DataTable';
 import { GlowStatusBadge } from '@/components/shared/GlowStatusBadge';
+import { CodeBadge } from '@/components/shared/CodeBadge';
+import { CountBadge } from '@/components/shared/CountBadge';
 import { CrudModal } from '@/components/shared/CrudModal';
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog';
 import { StateDisplay } from '@/components/shared/StateDisplay';
@@ -35,7 +37,12 @@ export function UomListPage() {
   const { push } = useToast();
 
   const columns: DataTableColumn<UomDto>[] = [
-    { key: 'uom_code', header: 'Mã', width: 120 },
+    {
+      key: 'uom_code',
+      header: 'Mã',
+      width: 120,
+      render: (r) => <CodeBadge code={r.uom_code} />,
+    },
     { key: 'uom_name', header: 'Tên (VN)' },
     { key: 'uom_name_en', header: 'Tên (EN)', width: 160 },
     {
@@ -46,11 +53,14 @@ export function UomListPage() {
     },
   ];
 
+  const totalCount = data?.length ?? 0;
+
   return (
     <div className="flex flex-col gap-4">
       <Breadcrumb items={[{ label: 'Trang chủ', href: '/' }, { label: 'Đơn vị tính' }]} />
       <PageHeader
         title="Đơn vị tính"
+        subtitle="Đơn vị đo lường chuẩn cho vật tư và sản xuất"
         actions={
           <Button variant="primary" onClick={() => setModal({ kind: 'create' })}>
             <Plus className="w-4 h-4" /> Thêm đơn vị
@@ -63,18 +73,40 @@ export function UomListPage() {
         onSearchChange={setSearch}
         searchPlaceholder="Tìm theo mã hoặc tên..."
         filters={
-          <Select
-            value={status}
-            onChange={(e) => setStatus(e.target.value as UomFilters['status'])}
-            options={[
-              { value: 'all', label: 'Tất cả' },
-              { value: 'Active', label: 'Hoạt động' },
-              { value: 'Inactive', label: 'Ngừng HĐ' },
-            ]}
-            style={{ minWidth: 160 }}
-          />
+          <div className="flex items-center gap-2">
+            <span
+              className="text-xs font-bold uppercase"
+              style={{
+                color: 'var(--on-surface-muted)',
+                fontFamily: 'var(--font-body)',
+                letterSpacing: '0.04em',
+              }}
+            >
+              Trạng thái
+            </span>
+            <Select
+              value={status}
+              onChange={(e) => setStatus(e.target.value as UomFilters['status'])}
+              options={[
+                { value: 'all', label: 'Tất cả' },
+                { value: 'Active', label: 'Hoạt động' },
+                { value: 'Inactive', label: 'Ngừng HĐ' },
+              ]}
+              style={{ minWidth: 140 }}
+            />
+          </div>
         }
       />
+
+      <div className="flex items-center justify-between gap-3 -mt-1 px-1">
+        <CountBadge count={totalCount} unit="Đơn vị" />
+        <span
+          className="text-xs italic"
+          style={{ color: 'var(--on-surface-muted)', fontFamily: 'var(--font-body)' }}
+        >
+          Đơn vị tên EN dùng để đồng bộ Zoho Inventory.
+        </span>
+      </div>
 
       {isLoading ? (
         <StateDisplay kind="loading" />

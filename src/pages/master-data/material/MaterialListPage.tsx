@@ -7,6 +7,8 @@ import { FilterToolbar } from '@/components/shared/FilterToolbar';
 import { DataTable, type DataTableColumn } from '@/components/shared/DataTable';
 import { GlowStatusBadge } from '@/components/shared/GlowStatusBadge';
 import { CategoryBadge } from '@/components/shared/CategoryBadge';
+import { CodeBadge } from '@/components/shared/CodeBadge';
+import { CountBadge } from '@/components/shared/CountBadge';
 import { StateDisplay } from '@/components/shared/StateDisplay';
 import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/Select';
@@ -41,7 +43,12 @@ export function MaterialListPage() {
   const { data, isLoading, isError } = useMaterials(filters);
 
   const columns: DataTableColumn<MaterialListRow>[] = [
-    { key: 'material_code', header: 'Mã', width: 110 },
+    {
+      key: 'material_code',
+      header: 'Mã',
+      width: 110,
+      render: (r) => <CodeBadge code={r.material_code} />,
+    },
     { key: 'material_name', header: 'Tên NVL' },
     {
       key: 'category',
@@ -109,6 +116,7 @@ export function MaterialListPage() {
       />
       <PageHeader
         title="Nguyên vật liệu"
+        subtitle="NVL phân loại 3 nhóm: NL chính, Phụ gia, Bao bì"
         actions={
           <Button variant="primary" onClick={() => navigate(ROUTES.materialNew)}>
             <Plus className="w-4 h-4" /> Tạo NVL
@@ -171,6 +179,16 @@ export function MaterialListPage() {
         }
       />
 
+      <div className="flex items-center justify-between gap-3 -mt-1 px-1">
+        <CountBadge count={data?.length ?? 0} unit="NVL" />
+        <span
+          className="text-xs italic"
+          style={{ color: 'var(--on-surface-muted)', fontFamily: 'var(--font-body)' }}
+        >
+          Row tô đỏ nhẹ = tồn dưới mức an toàn. Italic xám = chưa có NCC chính.
+        </span>
+      </div>
+
       {isLoading ? (
         <StateDisplay kind="loading" />
       ) : isError ? (
@@ -194,7 +212,10 @@ export function MaterialListPage() {
               const isBelowSafety =
                 r.current_stock_qty !== null && r.current_stock_qty < r.safety_stock;
               if (isBelowSafety) {
-                return { background: 'rgba(255, 218, 214, 0.4)' };
+                return {
+                  background:
+                    'color-mix(in srgb, var(--error-container) 40%, transparent)',
+                };
               }
               return undefined;
             }}
@@ -208,7 +229,7 @@ export function MaterialListPage() {
               className="text-xs italic"
               style={{ color: 'var(--on-surface-muted)', fontFamily: 'var(--font-body)' }}
             >
-              💡 Row tô đỏ nhẹ = tồn dưới mức an toàn. Italic xám = chưa có NCC chính.
+              Click dòng để xem chi tiết.
             </span>
           </div>
         </>

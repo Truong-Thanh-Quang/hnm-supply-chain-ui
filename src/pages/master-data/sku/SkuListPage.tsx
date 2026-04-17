@@ -6,6 +6,8 @@ import { PageHeader } from '@/components/shared/PageHeader';
 import { FilterToolbar } from '@/components/shared/FilterToolbar';
 import { DataTable, type DataTableColumn } from '@/components/shared/DataTable';
 import { GlowStatusBadge } from '@/components/shared/GlowStatusBadge';
+import { CodeBadge } from '@/components/shared/CodeBadge';
+import { CountBadge } from '@/components/shared/CountBadge';
 import { StateDisplay } from '@/components/shared/StateDisplay';
 import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/Select';
@@ -39,29 +41,38 @@ export function SkuListPage() {
       key: 'sku_display',
       header: 'Mã SKU',
       width: 200,
-      render: (r) => (
-        <span className="font-mono text-sm" style={{ fontFamily: 'monospace', color: 'var(--on-surface)' }}>
-          {r.sku_display}
-        </span>
-      ),
+      render: (r) => <CodeBadge code={r.sku_display} />,
     },
     { key: 'product_name', header: 'Tên sản phẩm' },
     { key: 'merchant_name', header: 'Thương nhân', width: 120 },
     { key: 'product_line_name', header: 'Dòng SP', width: 180 },
     { key: 'volume_label', header: 'Thể tích', width: 90 },
-    { key: 'formula_code', header: 'Công thức', width: 100 },
+    {
+      key: 'formula_code',
+      header: 'Công thức',
+      width: 110,
+      render: (r) => <CodeBadge code={r.formula_code} />,
+    },
     {
       key: 'has_bom',
       header: 'BOM',
       width: 110,
       render: (r) =>
         r.has_bom ? (
-          <span className="flex items-center gap-1.5 text-sm" style={{ color: 'var(--success)', fontFamily: 'var(--font-body)' }}>
+          <span
+            className="flex items-center gap-1.5 text-sm"
+            style={{ color: 'var(--success)', fontFamily: 'var(--font-body)' }}
+          >
             <CheckCircle2 className="w-4 h-4" />
             Có
           </span>
         ) : (
-          <em className="text-sm" style={{ color: 'var(--warning)', fontFamily: 'var(--font-body)' }}>Chưa có</em>
+          <em
+            className="text-sm"
+            style={{ color: 'var(--warning)', fontFamily: 'var(--font-body)' }}
+          >
+            Chưa có
+          </em>
         ),
     },
     {
@@ -69,12 +80,14 @@ export function SkuListPage() {
       header: 'Trạng thái',
       width: 140,
       render: (r) => (
-        <GlowStatusBadge variant={skuStatusVariant(r.status)} label={
-          r.status === 'Active' ? 'Hoạt động' : r.status === 'Draft' ? 'Nháp' : 'Ngừng SX'
-        } />
+        <GlowStatusBadge
+          variant={skuStatusVariant(r.status)}
+          label={r.status === 'Active' ? 'Hoạt động' : r.status === 'Draft' ? 'Nháp' : 'Ngừng SX'}
+        />
       ),
     },
   ];
+
 
   const merchantOptions = [
     { value: 'all', label: 'Tất cả thương nhân' },
@@ -104,6 +117,7 @@ export function SkuListPage() {
 
       <PageHeader
         title="SKU"
+        subtitle="Mã sản phẩm hoàn chỉnh gắn với thương nhân, dòng SP và thể tích"
         actions={
           <Button variant="primary" onClick={() => navigate(ROUTES.skuNew)}>
             <Plus className="w-4 h-4 mr-2" />
@@ -134,6 +148,16 @@ export function SkuListPage() {
           </div>
         }
       />
+
+      <div className="flex items-center justify-between gap-3 -mt-1 px-1">
+        <CountBadge count={data?.length ?? 0} unit="SKU" />
+        <span
+          className="text-xs italic"
+          style={{ color: 'var(--on-surface-muted)', fontFamily: 'var(--font-body)' }}
+        >
+          SKU cần có BOM trước khi đưa vào kế hoạch sản xuất.
+        </span>
+      </div>
 
       {isLoading && <StateDisplay kind="loading" />}
       {isError && <StateDisplay kind="error" />}

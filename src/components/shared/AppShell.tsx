@@ -8,6 +8,7 @@ import {
   Settings,
   ChevronDown,
   Bell,
+  HelpCircle,
   UserCircle2,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -113,29 +114,46 @@ function Sidebar() {
 
   return (
     <aside
-      className="glass-sidebar fixed left-0 top-0 bottom-0 z-30 overflow-y-auto"
+      className="glass-sidebar fixed left-0 top-0 bottom-0 z-30 flex flex-col"
       style={{
         width: 'var(--sidebar-width)',
         padding: 'var(--sidebar-padding-y) var(--sidebar-padding-x)',
       }}
     >
-      <div className="px-3 py-3 mb-2">
+      <div className="flex items-center gap-2.5 px-2 py-3 mb-2">
         <div
-          className="text-base font-semibold"
+          className="flex items-center justify-center flex-shrink-0 rounded-lg"
           style={{
-            fontFamily: 'var(--font-display)',
-            color: 'var(--on-surface)',
-            letterSpacing: '-0.01em',
+            width: 36,
+            height: 36,
+            background: 'var(--primary-container)',
+            color: 'var(--primary)',
           }}
+          aria-hidden
         >
-          HNM Supply Chain
+          <Factory style={{ width: 20, height: 20 }} strokeWidth={2} />
         </div>
-        <div className="text-[11px] uppercase" style={{ color: 'var(--on-surface-muted)', letterSpacing: '0.08em' }}>
-          Kinetic Architect
+        <div className="flex flex-col leading-tight">
+          <div
+            className="text-base font-bold"
+            style={{
+              fontFamily: 'var(--font-display)',
+              color: 'var(--on-surface)',
+              letterSpacing: '-0.01em',
+            }}
+          >
+            Hanoimilk
+          </div>
+          <div
+            className="text-[11px]"
+            style={{ color: 'var(--on-surface-muted)', fontFamily: 'var(--font-body)' }}
+          >
+            Hệ thống cung ứng
+          </div>
         </div>
       </div>
 
-      <nav className="flex flex-col" style={{ gap: 'var(--sidebar-group-gap)' }}>
+      <nav className="flex flex-col flex-1 overflow-y-auto" style={{ gap: 'var(--sidebar-group-gap)' }}>
         {MENU.map((group) => {
           const isOpen = expanded.has(group.id);
           const iconColor = group.iconAccent === 'indigo' ? 'var(--primary)' : 'var(--on-surface-muted)';
@@ -234,34 +252,104 @@ function Sidebar() {
           );
         })}
       </nav>
+
+      <div
+        className="flex items-center gap-2.5 px-2 py-3 mt-2"
+        style={{ color: 'var(--on-surface)' }}
+      >
+        <UserCircle2
+          className="flex-shrink-0"
+          style={{ width: 36, height: 36, color: 'var(--on-surface-muted)' }}
+        />
+        <div className="flex flex-col leading-tight min-w-0">
+          <div className="text-sm font-medium truncate" style={{ fontFamily: 'var(--font-body)' }}>
+            Quản trị viên
+          </div>
+          <div
+            className="text-xs truncate"
+            style={{ color: 'var(--on-surface-muted)', fontFamily: 'var(--font-body)' }}
+          >
+            admin@hanoimilk.com
+          </div>
+        </div>
+      </div>
     </aside>
   );
 }
 
 function Topbar() {
+  const { pathname } = useLocation();
+  const currentLabel = useMemo(() => {
+    for (const group of MENU) {
+      const match = group.items.find((i) => pathname.startsWith(i.to));
+      if (match) return match.label;
+    }
+    return null;
+  }, [pathname]);
+
   return (
     <header
-      className="sticky top-0 z-20 flex items-center justify-end gap-3 px-8"
+      className="sticky top-0 z-20 flex items-center gap-3 px-8"
       style={{
         height: 'var(--topbar-height)',
         background: 'var(--topbar-bg)',
       }}
     >
-      <button
-        className="inline-flex items-center justify-center w-9 h-9 rounded-full transition-colors"
-        style={{ color: 'var(--on-surface-variant)' }}
-        aria-label="Thông báo"
-      >
-        <Bell className="w-5 h-5" />
-      </button>
-      <div className="flex items-center gap-2" style={{ color: 'var(--on-surface)' }}>
-        <UserCircle2 className="w-7 h-7" style={{ color: 'var(--on-surface-muted)' }} />
-        <div className="text-sm leading-tight">
-          <div className="font-medium">KHCU Manager</div>
-          <div className="text-xs" style={{ color: 'var(--on-surface-muted)' }}>
-            mock@hnm.local
-          </div>
-        </div>
+      <div className="flex items-center gap-3" style={{ fontFamily: 'var(--font-body)' }}>
+        <span
+          className="text-sm font-semibold"
+          style={{ color: 'var(--on-surface)', letterSpacing: '-0.01em' }}
+        >
+          Hanoimilk SCM
+        </span>
+        {currentLabel && (
+          <>
+            <span
+              aria-hidden
+              style={{ width: 1, height: 18, background: 'var(--outline-variant)' }}
+            />
+            <span
+              className="text-sm font-medium"
+              style={{
+                color: 'var(--primary)',
+                borderBottom: '2px solid var(--primary)',
+                paddingBottom: 2,
+              }}
+            >
+              {currentLabel}
+            </span>
+          </>
+        )}
+      </div>
+
+      <div className="ml-auto flex items-center gap-1">
+        <button
+          className="inline-flex items-center justify-center w-9 h-9 rounded-full transition-colors"
+          style={{ color: 'var(--on-surface-variant)' }}
+          onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--surface-container-high)')}
+          onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
+          aria-label="Thông báo"
+        >
+          <Bell className="w-5 h-5" />
+        </button>
+        <button
+          className="inline-flex items-center justify-center w-9 h-9 rounded-full transition-colors"
+          style={{ color: 'var(--on-surface-variant)' }}
+          onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--surface-container-high)')}
+          onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
+          aria-label="Cài đặt"
+        >
+          <Settings className="w-5 h-5" />
+        </button>
+        <button
+          className="inline-flex items-center justify-center w-9 h-9 rounded-full transition-colors"
+          style={{ color: 'var(--on-surface-variant)' }}
+          onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--surface-container-high)')}
+          onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
+          aria-label="Trợ giúp"
+        >
+          <HelpCircle className="w-5 h-5" />
+        </button>
       </div>
     </header>
   );

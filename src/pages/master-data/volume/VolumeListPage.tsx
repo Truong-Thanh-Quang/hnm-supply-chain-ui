@@ -5,6 +5,8 @@ import { PageHeader } from '@/components/shared/PageHeader';
 import { FilterToolbar } from '@/components/shared/FilterToolbar';
 import { DataTable, type DataTableColumn } from '@/components/shared/DataTable';
 import { GlowStatusBadge } from '@/components/shared/GlowStatusBadge';
+import { CodeBadge } from '@/components/shared/CodeBadge';
+import { CountBadge } from '@/components/shared/CountBadge';
 import { CrudModal } from '@/components/shared/CrudModal';
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog';
 import { StateDisplay } from '@/components/shared/StateDisplay';
@@ -27,7 +29,8 @@ type DialogState =
 
 export function VolumeListPage() {
   const [status, setStatus] = useState<VolumeFilters['status']>('all');
-  const filters = useMemo<VolumeFilters>(() => ({ status }), [status]);
+  const [search, setSearch] = useState('');
+  const filters = useMemo<VolumeFilters>(() => ({ status, search }), [status, search]);
   const { data, isLoading, isError } = useVolumes(filters);
 
   const [modal, setModal] = useState<ModalMode>({ kind: 'closed' });
@@ -35,7 +38,12 @@ export function VolumeListPage() {
   const { push } = useToast();
 
   const columns: DataTableColumn<VolumeDto>[] = [
-    { key: 'volume_code', header: 'Mã', width: 80 },
+    {
+      key: 'volume_code',
+      header: 'Mã',
+      width: 80,
+      render: (r) => <CodeBadge code={r.volume_code} />,
+    },
     { key: 'volume_label', header: 'Nhãn', width: 160 },
     {
       key: 'units_per_carton',
@@ -69,11 +77,14 @@ export function VolumeListPage() {
     },
   ];
 
+  const totalCount = data?.length ?? 0;
+
   return (
     <div className="flex flex-col gap-4">
       <Breadcrumb items={[{ label: 'Trang chủ', href: '/' }, { label: 'Thể tích' }]} />
       <PageHeader
         title="Thể tích / Khối lượng"
+        subtitle="Quy cách đóng gói — số hộp và khối lượng quy đổi mỗi thùng"
         actions={
           <Button variant="primary" onClick={() => setModal({ kind: 'create' })}>
             <Plus className="w-4 h-4" /> Thêm thể tích
@@ -82,19 +93,44 @@ export function VolumeListPage() {
       />
 
       <FilterToolbar
+        search={search}
+        onSearchChange={setSearch}
+        searchPlaceholder="Tìm theo mã hoặc nhãn..."
         filters={
-          <Select
-            value={status}
-            onChange={(e) => setStatus(e.target.value as VolumeFilters['status'])}
-            options={[
-              { value: 'all', label: 'Tất cả' },
-              { value: 'Active', label: 'Hoạt động' },
-              { value: 'Inactive', label: 'Ngừng HĐ' },
-            ]}
-            style={{ minWidth: 160 }}
-          />
+          <div className="flex items-center gap-2">
+            <span
+              className="text-xs font-bold uppercase"
+              style={{
+                color: 'var(--on-surface-muted)',
+                fontFamily: 'var(--font-body)',
+                letterSpacing: '0.04em',
+              }}
+            >
+              Trạng thái
+            </span>
+            <Select
+              value={status}
+              onChange={(e) => setStatus(e.target.value as VolumeFilters['status'])}
+              options={[
+                { value: 'all', label: 'Tất cả' },
+                { value: 'Active', label: 'Hoạt động' },
+                { value: 'Inactive', label: 'Ngừng HĐ' },
+              ]}
+              style={{ minWidth: 140 }}
+            />
+          </div>
         }
       />
+
+      <div className="flex items-center justify-between gap-3 -mt-1 px-1">
+        <CountBadge count={totalCount} unit="Quy cách" />
+        <span
+          className="text-xs italic"
+          style={{ color: 'var(--on-surface-muted)', fontFamily: 'var(--font-body)' }}
+        >
+          Kg/thùng tự tính dựa trên nhãn thể tích và số hộp/thùng.
+        </span>
+      </div>
 
       {isLoading ? (
         <StateDisplay kind="loading" />

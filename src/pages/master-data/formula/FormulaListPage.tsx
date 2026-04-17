@@ -6,6 +6,8 @@ import { PageHeader } from '@/components/shared/PageHeader';
 import { FilterToolbar } from '@/components/shared/FilterToolbar';
 import { DataTable, type DataTableColumn } from '@/components/shared/DataTable';
 import { GlowStatusBadge } from '@/components/shared/GlowStatusBadge';
+import { CodeBadge } from '@/components/shared/CodeBadge';
+import { CountBadge } from '@/components/shared/CountBadge';
 import { StateDisplay } from '@/components/shared/StateDisplay';
 import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/Select';
@@ -32,44 +34,42 @@ export function FormulaListPage() {
   const { data, isLoading, isError } = useFormulas(filters);
 
   const columns: DataTableColumn<FormulaListItemDto>[] = [
-    { key: 'formula_code', header: 'Mã', width: 80 },
+    {
+      key: 'formula_code',
+      header: 'Mã',
+      width: 100,
+      render: (r) => <CodeBadge code={r.formula_code} />,
+    },
     { key: 'formula_name', header: 'Tên công thức' },
     { key: 'merchant_name', header: 'Thương nhân', width: 140 },
     { key: 'product_line_name', header: 'Dòng SP', width: 200 },
     {
       key: 'line_count',
       header: 'Số NVL',
-      width: 90,
-      align: 'right',
-      render: (r) => (
-        <span className="text-sm font-medium" style={{ fontFamily: 'var(--font-body)', color: 'var(--on-surface)' }}>
-          {r.line_count}
-        </span>
-      ),
+      width: 100,
+      align: 'center',
+      render: (r) => <CountBadge count={r.line_count} unit="dòng" />,
     },
     {
       key: 'sku_count',
       header: 'Số SKU',
-      width: 90,
-      align: 'right',
-      render: (r) =>
-        r.sku_count === 0 ? (
-          <span className="text-sm" style={{ color: 'var(--on-surface-muted)' }}>—</span>
-        ) : (
-          <span className="text-sm font-medium" style={{ color: 'var(--on-surface)' }}>{r.sku_count}</span>
-        ),
+      width: 100,
+      align: 'center',
+      render: (r) => <CountBadge count={r.sku_count} unit="SKU" />,
     },
     {
       key: 'status',
       header: 'Trạng thái',
       width: 140,
       render: (r) => (
-        <GlowStatusBadge variant={formulaStatusVariant(r.status)} label={
-          r.status === 'Active' ? 'Hoạt động' : r.status === 'Draft' ? 'Nháp' : 'Ngừng dùng'
-        } />
+        <GlowStatusBadge
+          variant={formulaStatusVariant(r.status)}
+          label={r.status === 'Active' ? 'Hoạt động' : r.status === 'Draft' ? 'Nháp' : 'Ngừng dùng'}
+        />
       ),
     },
   ];
+
 
   const merchantOptions = [
     { value: 'all', label: 'Tất cả thương nhân' },
@@ -100,6 +100,7 @@ export function FormulaListPage() {
 
       <PageHeader
         title="Công thức"
+        subtitle="Công thức pha trộn NVL cho mỗi dòng sản phẩm"
         actions={
           <Button variant="primary" onClick={() => navigate(ROUTES.formulaNew)}>
             <Plus className="w-4 h-4 mr-2" />
@@ -135,6 +136,16 @@ export function FormulaListPage() {
           </div>
         }
       />
+
+      <div className="flex items-center justify-between gap-3 -mt-1 px-1">
+        <CountBadge count={data?.length ?? 0} unit="Công thức" />
+        <span
+          className="text-xs italic"
+          style={{ color: 'var(--on-surface-muted)', fontFamily: 'var(--font-body)' }}
+        >
+          Công thức Draft chỉ có thể activate sau khi đủ các dòng NL bắt buộc.
+        </span>
+      </div>
 
       {isLoading && <StateDisplay kind="loading" />}
       {isError && <StateDisplay kind="error" />}

@@ -5,6 +5,8 @@ import { PageHeader } from '@/components/shared/PageHeader';
 import { FilterToolbar } from '@/components/shared/FilterToolbar';
 import { DataTable, type DataTableColumn } from '@/components/shared/DataTable';
 import { GlowStatusBadge } from '@/components/shared/GlowStatusBadge';
+import { CodeBadge } from '@/components/shared/CodeBadge';
+import { CountBadge } from '@/components/shared/CountBadge';
 import { CrudModal } from '@/components/shared/CrudModal';
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog';
 import { StateDisplay } from '@/components/shared/StateDisplay';
@@ -26,7 +28,8 @@ type DialogState =
 
 export function MerchantListPage() {
   const [status, setStatus] = useState<MerchantFilters['status']>('all');
-  const filters = useMemo<MerchantFilters>(() => ({ status }), [status]);
+  const [search, setSearch] = useState('');
+  const filters = useMemo<MerchantFilters>(() => ({ status, search }), [status, search]);
   const { data, isLoading, isError } = useMerchants(filters);
 
   const [modal, setModal] = useState<ModalMode>({ kind: 'closed' });
@@ -34,7 +37,12 @@ export function MerchantListPage() {
   const { push } = useToast();
 
   const columns: DataTableColumn<MerchantDto>[] = [
-    { key: 'merchant_code', header: 'Mã', width: 120 },
+    {
+      key: 'merchant_code',
+      header: 'Mã',
+      width: 120,
+      render: (r) => <CodeBadge code={r.merchant_code} />,
+    },
     { key: 'merchant_name', header: 'Tên thương nhân' },
     {
       key: 'status',
@@ -46,11 +54,14 @@ export function MerchantListPage() {
     },
   ];
 
+  const totalCount = data?.length ?? 0;
+
   return (
     <div className="flex flex-col gap-4">
       <Breadcrumb items={[{ label: 'Trang chủ', href: '/' }, { label: 'Thương nhân' }]} />
       <PageHeader
         title="Thương nhân"
+        subtitle="Danh mục thương nhân gia công (OEM/ODM)"
         actions={
           <Button variant="primary" onClick={() => setModal({ kind: 'create' })}>
             <Plus className="w-4 h-4" /> Thêm thương nhân
@@ -59,19 +70,44 @@ export function MerchantListPage() {
       />
 
       <FilterToolbar
+        search={search}
+        onSearchChange={setSearch}
+        searchPlaceholder="Tìm theo mã hoặc tên..."
         filters={
-          <Select
-            value={status}
-            onChange={(e) => setStatus(e.target.value as MerchantFilters['status'])}
-            options={[
-              { value: 'all', label: 'Tất cả' },
-              { value: 'Active', label: 'Hoạt động' },
-              { value: 'Inactive', label: 'Ngừng HĐ' },
-            ]}
-            style={{ minWidth: 160 }}
-          />
+          <div className="flex items-center gap-2">
+            <span
+              className="text-xs font-bold uppercase"
+              style={{
+                color: 'var(--on-surface-muted)',
+                fontFamily: 'var(--font-body)',
+                letterSpacing: '0.04em',
+              }}
+            >
+              Trạng thái
+            </span>
+            <Select
+              value={status}
+              onChange={(e) => setStatus(e.target.value as MerchantFilters['status'])}
+              options={[
+                { value: 'all', label: 'Tất cả' },
+                { value: 'Active', label: 'Hoạt động' },
+                { value: 'Inactive', label: 'Ngừng HĐ' },
+              ]}
+              style={{ minWidth: 140 }}
+            />
+          </div>
         }
       />
+
+      <div className="flex items-center justify-between gap-3 -mt-1 px-1">
+        <CountBadge count={totalCount} unit="Thương nhân" />
+        <span
+          className="text-xs italic"
+          style={{ color: 'var(--on-surface-muted)', fontFamily: 'var(--font-body)' }}
+        >
+          Click dòng để sửa. 13 thương nhân Phase 1 là cố định.
+        </span>
+      </div>
 
       {isLoading ? (
         <StateDisplay kind="loading" />
