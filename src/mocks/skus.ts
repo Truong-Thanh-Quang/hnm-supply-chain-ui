@@ -1,5 +1,17 @@
 import type { SkuListItemDto, SkuDto } from '@/types/batch3';
 
+/** Ảnh demo cho SKU — dùng Picsum với seed deterministic theo sku_code.
+ *  Một vài SKU cố ý không có URL để demo placeholder state. */
+export const MOCK_SKU_IMAGES: Record<string, string> = {
+  AVTV66102BUG33: 'https://picsum.photos/seed/AVTV66102BUG33/400/400',
+  MDBC00301DYG44: 'https://picsum.photos/seed/MDBC00301DYG44/400/400',
+  HNMD00402BUG33: 'https://picsum.photos/seed/HNMD00402BUG33/400/400',
+  NTTC00101BUN11: 'https://picsum.photos/seed/NTTC00101BUN11/400/400',
+  BLTB00101BUB01: 'https://picsum.photos/seed/BLTB00101BUB01/400/400',
+  FDMD00101BUG33: 'https://picsum.photos/seed/FDMD00101BUG33/400/400',
+  MDBC00401DYG44: 'https://picsum.photos/seed/MDBC00401DYG44/400/400',
+};
+
 export const MOCK_SKU_LIST: SkuListItemDto[] = [
   { sku_code: 'AVTV66102BUG33', sku_display: 'AVT V66102 B U G33', product_name: 'Sữa tiệt trùng AVT hương dâu',   merchant_code: 'AVT', merchant_name: 'AVT',       product_line: 'U', product_line_name: 'Sữa tiệt trùng (UHT)', volume: 'B', volume_label: '110ml', formula_code: 'G33', status: 'Active',       has_bom: true  },
   { sku_code: 'MDBC00301DYG44', sku_display: 'MDB C003 01 D Y G44', product_name: 'Sữa chua MDB dâu',             merchant_code: 'MDB', merchant_name: 'Meadow',    product_line: 'Y', product_line_name: 'Sữa chua ăn (Yogurt)',  volume: 'D', volume_label: '180ml', formula_code: 'G44', status: 'Active',       has_bom: true  },
@@ -28,8 +40,9 @@ export const MOCK_SKU_DETAIL: SkuDto = {
   volume_label: '110ml',
   is_override: false,
   override_reason: null,
-  barcode: '8936042060029',
+  barcode: '8936042060028',
   barcode_type: 'EAN13',
+  image_url: MOCK_SKU_IMAGES.AVTV66102BUG33 ?? null,
   status: 'Active',
   has_bom: true,
   created_by: 'admin@hnm.vn',

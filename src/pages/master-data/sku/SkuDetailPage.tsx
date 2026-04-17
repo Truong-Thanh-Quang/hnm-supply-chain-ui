@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { Package } from 'lucide-react';
+import { Package, ImageOff } from 'lucide-react';
 import { Breadcrumb } from '@/components/shared/Breadcrumb';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { FormSection } from '@/components/shared/FormSection';
 import { GlowStatusBadge } from '@/components/shared/GlowStatusBadge';
+import { Ean13Barcode } from '@/components/shared/Ean13Barcode';
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog';
 import { StateDisplay } from '@/components/shared/StateDisplay';
 import { Button } from '@/components/ui/Button';
@@ -35,6 +36,59 @@ function InheritedTag() {
     >
       Kế thừa từ CT
     </span>
+  );
+}
+
+interface ProductImageProps {
+  url: string | null | undefined;
+  name: string;
+}
+
+const IMAGE_COL_WIDTH = 240;
+
+const imageContainerStyle = {
+  aspectRatio: '1 / 1',
+  width: '100%',
+  borderRadius: 'var(--radius-lg)',
+  background: 'var(--surface-container-low)',
+  overflow: 'hidden',
+  position: 'relative' as const,
+};
+
+function ProductImage({ url, name }: ProductImageProps) {
+  const [errored, setErrored] = useState(false);
+  const showPlaceholder = !url || errored;
+
+  if (showPlaceholder) {
+    return (
+      <div
+        style={imageContainerStyle}
+        className="flex flex-col items-center justify-center gap-2"
+      >
+        <ImageOff style={{ width: 32, height: 32, color: 'var(--on-surface-subtle)' }} aria-hidden />
+        <span
+          className="text-xs text-center px-3"
+          style={{
+            color: 'var(--on-surface-muted)',
+            fontFamily: 'var(--font-body)',
+            lineHeight: 1.4,
+          }}
+        >
+          Chưa có ảnh sản phẩm
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div style={imageContainerStyle}>
+      <img
+        src={url}
+        alt={name}
+        onError={() => setErrored(true)}
+        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+      />
+    </div>
   );
 }
 
@@ -109,7 +163,10 @@ export function SkuDetailPage() {
 
       {/* Section 1 — Thông tin SKU */}
       <FormSection title="Thông tin SKU">
-        <div className="grid grid-cols-2 gap-x-12 gap-y-5">
+        <div
+          className="grid gap-x-8 gap-y-5"
+          style={{ gridTemplateColumns: `1fr 1fr ${IMAGE_COL_WIDTH}px` }}
+        >
           <div className="flex flex-col gap-5">
             <LabelValue label="Mã SKU">
               <span className="font-mono" style={{ fontFamily: 'monospace' }}>{sku.sku_code}</span>
@@ -142,17 +199,60 @@ export function SkuDetailPage() {
             <LabelValue label="Thể tích">
               {sku.volume_label ?? sku.volume} ({sku.volume})
             </LabelValue>
-            <LabelValue label="Mã vạch">
-              {sku.barcode
-                ? <>{sku.barcode} <span className="text-xs" style={{ color: 'var(--on-surface-muted)' }}>({sku.barcode_type})</span></>
-                : <span style={{ color: 'var(--on-surface-muted)' }}>—</span>}
-            </LabelValue>
+            <div className="flex items-start gap-4">
+              <span
+                className="text-xs font-medium uppercase tracking-wide flex-shrink-0 pt-2"
+                style={{
+                  color: 'var(--on-surface-muted)',
+                  fontFamily: 'var(--font-body)',
+                }}
+              >
+                Mã vạch
+              </span>
+              {sku.barcode ? (
+                <div className="flex flex-col gap-2">
+                  {sku.barcode_type === 'EAN13' ? (
+                    <Ean13Barcode value={sku.barcode} />
+                  ) : (
+                    <span
+                      className="font-mono text-sm"
+                      style={{ fontFamily: 'monospace', color: 'var(--on-surface)' }}
+                    >
+                      {sku.barcode}
+                      <span
+                        className="text-xs ml-2"
+                        style={{ color: 'var(--on-surface-muted)', fontFamily: 'var(--font-body)' }}
+                      >
+                        ({sku.barcode_type ?? 'Other'})
+                      </span>
+                    </span>
+                  )}
+                </div>
+              ) : (
+                <span
+                  className="pt-2"
+                  style={{ color: 'var(--on-surface-muted)', fontFamily: 'var(--font-body)' }}
+                >
+                  —
+                </span>
+              )}
+            </div>
             <LabelValue label="Override">
               {sku.is_override
                 ? <>Có — <em style={{ color: 'var(--on-surface-muted)' }}>{sku.override_reason}</em></>
                 : 'Không'}
             </LabelValue>
             <LabelValue label="Ngày tạo">{fmtDate(sku.created_at)}</LabelValue>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <span
+              className="text-xs font-medium uppercase tracking-wide"
+              style={{ color: 'var(--on-surface-muted)', fontFamily: 'var(--font-body)' }}
+            >
+              Ảnh sản phẩm
+            </span>
+            <ProductImage url={sku.image_url} name={sku.product_name} />
           </div>
         </div>
       </FormSection>

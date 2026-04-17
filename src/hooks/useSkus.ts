@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { MOCK_SKU_LIST, MOCK_SKU_DETAIL } from '@/mocks/skus';
+import { MOCK_SKU_LIST, MOCK_SKU_DETAIL, MOCK_SKU_IMAGES } from '@/mocks/skus';
 import type { SkuListItemDto, SkuDto } from '@/types/batch3';
 
 export interface SkuFilters {
@@ -59,6 +59,7 @@ function buildDetailFromListRow(row: SkuListItemDto): SkuDto {
     override_reason: null,
     barcode: null,
     barcode_type: null,
+    image_url: MOCK_SKU_IMAGES[row.sku_code] ?? null,
     status: row.status,
     has_bom: row.has_bom,
   };

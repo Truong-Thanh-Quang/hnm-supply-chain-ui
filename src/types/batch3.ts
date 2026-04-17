@@ -75,6 +75,7 @@ export interface SkuDto {
   override_reason: string | null;
   barcode: string | null;
   barcode_type: 'EAN13' | 'CODE128' | 'QR' | 'Other' | null;
+  image_url: string | null;
   status: SkuStatus;
   has_bom: boolean;
   created_by?: string;
