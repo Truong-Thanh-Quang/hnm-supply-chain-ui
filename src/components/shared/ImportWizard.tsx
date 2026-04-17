@@ -113,7 +113,7 @@ function StepBar({ step }: { step: StepId }) {
                   height: 24,
                   borderRadius: '50%',
                   background: isCompleted ? 'var(--success)' : isActive ? 'var(--primary)' : 'var(--outline-variant)',
-                  color: '#fff',
+                  color: 'var(--on-primary)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',

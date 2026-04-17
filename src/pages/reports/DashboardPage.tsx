@@ -9,9 +9,9 @@ const totalMaterials =
   MOCK_DASHBOARD.material_by_category.reduce((s, r) => s + r.count, 0);
 
 const CATEGORY_COLORS: Record<string, string> = {
-  NL_Chinh: 'var(--primary)',
-  Phu_Gia: '#7C3AED',
-  Bao_Bi: '#EA580C',
+  NL_Chinh: 'var(--cat-nl-chinh-accent)',
+  Phu_Gia: 'var(--cat-phu-gia-accent)',
+  Bao_Bi: 'var(--cat-bao-bi-accent)',
 };
 
 export function DashboardPage() {

@@ -33,7 +33,7 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(
           style={{
             width: 14,
             height: 14,
-            background: '#FFFFFF',
+            background: 'var(--on-primary)',
             transform: checked ? 'translateX(19px)' : 'translateX(3px)',
             boxShadow: '0 1px 2px rgba(25,28,30,0.15)',
           }}

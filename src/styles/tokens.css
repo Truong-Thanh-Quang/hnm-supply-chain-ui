@@ -163,16 +163,19 @@
   /* ─── HNM CATEGORY BADGES (NVL categorization) ─────────────────── */
   /* Inline pill style, secondary to Glow Status */
 
-  --cat-nl-chinh-bg:    #D0E1FB;
-  --cat-nl-chinh-text:  #001B4D;
+  --cat-nl-chinh-bg:     #D0E1FB;
+  --cat-nl-chinh-text:   #001B4D;
+  --cat-nl-chinh-accent: var(--primary);
   /* Label: "NL chính" */
 
-  --cat-phu-gia-bg:    #E8DBF2;
-  --cat-phu-gia-text:  #2D0F54;
+  --cat-phu-gia-bg:      #E8DBF2;
+  --cat-phu-gia-text:    #2D0F54;
+  --cat-phu-gia-accent:  #7C3AED;
   /* Label: "Phụ gia" */
 
-  --cat-bao-bi-bg:    #FFDBCC;
-  --cat-bao-bi-text:  #4A1700;
+  --cat-bao-bi-bg:       #FFDBCC;
+  --cat-bao-bi-text:     #4A1700;
+  --cat-bao-bi-accent:   #EA580C;
   /* Label: "Bao bì" */
 
   /* ─── STOCK STATE (business-specific) ──────────────────────────── */
